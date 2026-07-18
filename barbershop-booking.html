@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מספרת הרצל — קביעת תור</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1712;
+    --ink-soft:#2c261e;
+    --cream:#F2EAD8;
+    --cream-dim:#e6dcc4;
+    --brass:#B98B4E;
+    --brass-light:#d7ac74;
+    --red:#8C2F39;
+    --steel:#445A64;
+    --line: rgba(242,234,216,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Heebo', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Suez One', serif;
+    font-weight:400;
+    letter-spacing:0.5px;
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  ::selection{background:var(--brass); color:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(27,23,18,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Suez One', serif;
+    font-size:1.25rem;
+    color:var(--cream);
+  }
+  .logo svg{width:26px; height:26px; fill:var(--brass);}
+  nav a{
+    font-size:0.92rem; color:var(--cream-dim); margin-inline-start:28px;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--brass-light);}
+  .nav-cta{
+    background:var(--brass); color:var(--ink) !important; padding:9px 20px;
+    border-radius:2px; font-weight:600; margin-inline-start:28px;
+  }
+  .nav-links{display:flex; align-items:center;}
+
+  .hero{
+    display:flex; align-items:center; justify-content:space-between;
+    min-height:88vh; padding:6vh 6vw; gap:4vw;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(140,47,57,0.16), transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(68,90,100,0.18), transparent 50%);
+    pointer-events:none;
+  }
+  .hero-text{max-width:560px; position:relative; z-index:2;}
+  .eyebrow{
+    color:var(--brass-light); font-size:0.85rem; letter-spacing:3px;
+    text-transform:uppercase; margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height:1.15;
+    color:var(--cream);
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--brass);}
+  .hero p{
+    font-size:1.08rem; color:var(--cream-dim); max-width:440px; margin-bottom:32px;
+  }
+  .btn-primary{
+    display:inline-block; background:var(--brass); color:var(--ink);
+    padding:16px 34px; border-radius:2px; font-weight:700; font-size:1rem;
+    border:none; transition:transform .2s, background .2s;
+  }
+  .btn-primary:hover{background:var(--brass-light); transform:translateY(-2px);}
+
+  .pole-wrap{
+    position:relative; z-index:2;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .pole{
+    width:120px; height:340px; border-radius:60px;
+    background:repeating-linear-gradient(
+      35deg,
+      var(--red) 0 18px,
+      var(--cream) 18px 36px,
+      var(--steel) 36px 54px
+    );
+    background-size:100% 220px;
+    animation:pole-spin 6s linear infinite;
+    box-shadow: 0 0 0 6px var(--brass), 0 20px 60px rgba(0,0,0,0.5);
+    position:relative;
+  }
+  .pole::before, .pole::after{
+    content:""; position:absolute; left:-14px; right:-14px; height:28px;
+    background:var(--brass); border-radius:6px;
+  }
+  .pole::before{top:-20px;}
+  .pole::after{bottom:-20px;}
+  @keyframes pole-spin{
+    from{background-position-y:0;}
+    to{background-position-y:220px;}
+  }
+
+  section{padding:8vh 6vw;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .section-head .eyebrow{display:block; text-align:center;}
+  .section-head h2{font-size:clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom:14px;}
+  .section-head p{color:var(--cream-dim);}
+
+  #booking{background:var(--ink-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .wizard{
+    max-width:840px; margin:0 auto;
+    background:var(--ink); border:1px solid var(--line); border-radius:6px;
+    overflow:hidden;
+  }
+  .steps-bar{display:flex; border-bottom:1px solid var(--line);}
+  .step-tab{
+    flex:1; text-align:center; padding:16px 8px; font-size:0.85rem;
+    color:rgba(242,234,216,0.35); position:relative;
+    border-inline-end:1px solid var(--line);
+  }
+  .step-tab:last-child{border-inline-end:none;}
+  .step-tab .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%; border:1px solid rgba(242,234,216,0.3);
+    font-size:0.75rem; margin-inline-end:6px;
+  }
+  .step-tab.active{color:var(--cream); background:rgba(185,139,78,0.08);}
+  .step-tab.active .num{background:var(--brass); border-color:var(--brass); color:var(--ink);}
+  .step-tab.done{color:var(--brass-light);}
+  .step-tab.done .num{background:var(--brass); border-color:var(--brass); color:var(--ink);}
+
+  .wizard-body{padding:40px 5vw; min-height:340px;}
+  .step-panel{display:none; animation:fade-in .35s ease;}
+  .step-panel.active{display:block;}
+  @keyframes fade-in{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .step-title{font-family:'Suez One',serif; font-size:1.5rem; margin-bottom:6px;}
+  .step-sub{color:var(--cream-dim); font-size:0.92rem; margin-bottom:28px;}
+
+  .grid-cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:14px;}
+  .card-opt{
+    border:1px solid var(--line); border-radius:5px; padding:18px;
+    background:rgba(242,234,216,0.02); transition:border-color .2s, background .2s;
+    text-align:right;
+  }
+  .card-opt:hover{border-color:var(--brass);}
+  .card-opt.selected{border-color:var(--brass); background:rgba(185,139,78,0.1);}
+  .barber-card{display:flex; align-items:center; gap:14px; text-align:right;}
+  .avatar{
+    width:52px; height:52px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg, var(--steel), var(--ink-soft));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Suez One',serif; font-size:1.2rem; color:var(--brass-light);
+  }
+  .card-opt .name{font-weight:700; margin-bottom:4px;}
+  .card-opt .meta{font-size:0.82rem; color:var(--cream-dim);}
+
+  .day-row{display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; margin-bottom:28px;}
+  .day-pill{
+    flex-shrink:0; min-width:64px; padding:12px 6px; border:1px solid var(--line);
+    border-radius:5px; text-align:center; font-size:0.85rem; background:rgba(242,234,216,0.02);
+  }
+  .day-pill .dow{display:block; color:var(--cream-dim); font-size:0.72rem; margin-bottom:4px;}
+  .day-pill .dom{font-family:'Suez One',serif; font-size:1.1rem;}
+  .day-pill.selected{border-color:var(--brass); background:rgba(185,139,78,0.1); color:var(--brass-light);}
+
+  .time-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(84px,1fr)); gap:10px;}
+  .time-slot{
+    padding:11px 6px; text-align:center; border:1px solid var(--line); border-radius:4px;
+    background:rgba(242,234,216,0.02); font-size:0.88rem;
+  }
+  .time-slot.selected{border-color:var(--brass); background:var(--brass); color:var(--ink); font-weight:700;}
+  .time-slot.taken{opacity:0.25; text-decoration:line-through; pointer-events:none;}
+  .time-empty, .time-loading{color:var(--cream-dim); font-size:0.9rem; padding:20px 0; text-align:center;}
+
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .form-grid .full{grid-column:1/-1;}
+  label{display:block; font-size:0.85rem; color:var(--cream-dim); margin-bottom:7px;}
+  input, textarea, select{
+    width:100%; background:rgba(242,234,216,0.04); border:1px solid var(--line);
+    border-radius:4px; padding:12px 14px; color:var(--cream); font-family:inherit; font-size:0.95rem;
+  }
+  input:focus, textarea:focus, select:focus{outline:2px solid var(--brass); outline-offset:1px; border-color:var(--brass);}
+
+  .wizard-nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 5vw; border-top:1px solid var(--line);
+  }
+  .btn-ghost{
+    background:transparent; color:var(--cream-dim); border:1px solid var(--line);
+    padding:12px 24px; border-radius:3px; font-size:0.92rem; transition:border-color .2s, color .2s;
+  }
+  .btn-ghost:hover{color:var(--cream); border-color:var(--brass);}
+  .btn-ghost:disabled{opacity:0.3; pointer-events:none;}
+  .btn-next{
+    background:var(--brass); color:var(--ink); border:none; font-weight:700;
+    padding:12px 30px; border-radius:3px; font-size:0.95rem; transition:background .2s;
+  }
+  .btn-next:hover{background:var(--brass-light);}
+  .btn-next:disabled{opacity:0.35; pointer-events:none;}
+
+  .ticket{
+    max-width:420px; margin:0 auto; background:var(--cream); color:var(--ink);
+    border-radius:4px; padding:32px 28px; position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; width:24px; height:24px; background:var(--ink-soft);
+    border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{left:-12px;}
+  .ticket::after{right:-12px;}
+  .ticket h3{font-family:'Suez One',serif; font-size:1.4rem; text-align:center; margin-bottom:4px;}
+  .ticket .sub{text-align:center; color:var(--red); font-size:0.85rem; margin-bottom:22px; font-weight:600;}
+  .ticket-divider{border-top:2px dashed rgba(27,23,18,0.25); margin:18px 0;}
+  .ticket-row{display:flex; justify-content:space-between; font-size:0.92rem; padding:6px 0;}
+  .ticket-row .k{color:rgba(27,23,18,0.6);}
+  .ticket-row .v{font-weight:700;}
+  .confirm-icon{
+    width:56px; height:56px; border-radius:50%; background:var(--red); margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .confirm-icon svg{width:26px; height:26px; stroke:var(--cream); fill:none; stroke-width:3;}
+
+  .info-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:24px;
+    max-width:1000px; margin:0 auto;
+  }
+  .info-card{
+    border:1px solid var(--line); border-radius:5px; padding:26px; text-align:center;
+    background:rgba(242,234,216,0.02);
+  }
+  .info-card svg{width:30px; height:30px; fill:var(--brass); margin-bottom:14px;}
+  .info-card h3{font-family:'Suez One',serif; font-size:1.1rem; margin-bottom:8px;}
+  .info-card p{color:var(--cream-dim); font-size:0.9rem;}
+
+  /* Staff area */
+  #staff{background:var(--ink-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .staff-panel{max-width:760px; margin:0 auto;}
+  .pin-gate{max-width:340px; margin:0 auto; text-align:center;}
+  .pin-gate input{text-align:center; letter-spacing:2px; margin-bottom:14px;}
+  .pin-error{color:var(--red); font-size:0.85rem; margin-top:10px; display:none;}
+  .staff-toolbar{display:flex; align-items:center; gap:14px; margin-bottom:24px; flex-wrap:wrap;}
+  .staff-toolbar label{margin:0; white-space:nowrap;}
+  .staff-toolbar select{width:auto;}
+  .staff-refresh{
+    margin-inline-start:auto; background:transparent; border:1px solid var(--line);
+    color:var(--cream-dim); padding:9px 18px; border-radius:4px; font-size:0.85rem;
+    transition:border-color .2s, color .2s;
+  }
+  .staff-refresh:hover{border-color:var(--brass); color:var(--cream);}
+  .appt-list{display:flex; flex-direction:column; gap:10px;}
+  .appt-row{
+    display:flex; align-items:center; gap:16px; padding:16px 18px;
+    border:1px solid var(--line); border-radius:5px; background:rgba(242,234,216,0.02);
+  }
+  .appt-row .avatar{width:40px; height:40px; font-size:1rem;}
+  .appt-main{flex:1; min-width:0;}
+  .appt-main .client{font-weight:700;}
+  .appt-main .meta{font-size:0.82rem; color:var(--cream-dim);}
+  .appt-when{text-align:left; font-size:0.85rem; color:var(--brass-light); white-space:nowrap;}
+  .appt-empty, .appt-loading{text-align:center; color:var(--cream-dim); padding:40px 0; font-size:0.9rem;}
+  .staff-note{font-size:0.78rem; color:var(--cream-dim); text-align:center; margin-top:20px; opacity:0.7;}
+  .live-dot{
+    display:inline-block; width:8px; height:8px; border-radius:50%; background:#5fbf6a;
+    margin-inline-end:6px; box-shadow:0 0 6px #5fbf6a;
+  }
+
+  footer{
+    padding:40px 6vw 30px; text-align:center; border-top:1px solid var(--line);
+    color:var(--cream-dim); font-size:0.85rem;
+  }
+  footer .logo{justify-content:center; margin-bottom:12px;}
+
+  @media (max-width:760px){
+    .hero{flex-direction:column-reverse; text-align:center; min-height:auto; padding-top:8vh;}
+    .hero-text{max-width:100%;}
+    .hero p{margin-inline:auto;}
+    .pole{width:80px; height:220px;}
+    nav a{display:none;}
+    nav a.staff-link{
+      display:inline-block; font-size:0.82rem; color:var(--brass-light);
+      margin-inline-end:14px; border:1px solid var(--line); padding:8px 14px; border-radius:3px;
+    }
+    .nav-cta{display:inline-block; margin-inline-start:0;}
+    .step-tab span:not(.num){display:none;}
+    .form-grid{grid-template-columns:1fr;}
+    .wizard-body{padding:30px 5vw;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24"><path d="M9.64 7.64a2 2 0 1 0-1.28 1.28L10 10l-1.64 1.08a2 2 0 1 0 1.28 1.28L12 10.6l2.36 1.76a2 2 0 1 0 1.28-1.28L14 10l1.64-1.08a2 2 0 1 0-1.28-1.28L12 9.4 9.64 7.64zM6 4a2 2 0 1 1-.001 4.001A2 2 0 0 1 6 4zm0 12a2 2 0 1 1-.001 4.001A2 2 0 0 1 6 16z"/></svg>
+    מספרת הרצל
+  </div>
+  <div class="nav-links">
+    <nav>
+      <a href="#booking">קביעת תור</a>
+      <a href="#info">שירותים</a>
+      <a href="#staff" class="staff-link">אזור צוות</a>
+      <a href="#contact">יצירת קשר</a>
+    </nav>
+    <a href="#booking" class="nav-cta">קבע תור</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">מספרה ותיקה · תל אביב</span>
+    <h1>התור שלך<br>מתחיל <span>כאן</span></h1>
+    <p>תספורת קלאסית — בלי טלפונים, בלי המתנה. תבחרו ספר, יום ושעה, וסיימתם תוך דקה.</p>
+    <a href="#booking" class="btn-primary">קביעת תור עכשיו</a>
+  </div>
+  <div class="pole-wrap">
+    <div class="pole" role="img" aria-label="עמוד ספר מסתובב"></div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="section-head">
+    <span class="eyebrow">קביעת תור לתספורת</span>
+    <h2>קביעת תור</h2>
+    <p>בחרו ספר, יום ושעה — ואשרו את הפרטים בסוף. השעות שכבר עברו או שתפוסות לא יופיעו.</p>
+  </div>
+
+  <div class="wizard">
+    <div class="steps-bar" id="stepsBar"></div>
+    <div class="wizard-body">
+
+      <div class="step-panel active" data-step="1">
+        <div class="step-title">עם מי תרצו להסתפר?</div>
+        <div class="step-sub">כל הספרים שלנו מנוסים ומקצועיים</div>
+        <div class="grid-cards" id="barberGrid"></div>
+      </div>
+
+      <div class="step-panel" data-step="2">
+        <div class="step-title">מתי נוח לכם?</div>
+        <div class="step-sub">בחרו יום ואז שעה פנויה</div>
+        <div class="day-row" id="dayRow"></div>
+        <div class="time-grid" id="timeGrid"></div>
+      </div>
+
+      <div class="step-panel" data-step="3">
+        <div class="step-title">פרטים אחרונים</div>
+        <div class="step-sub">נשלח אליכם תזכורת לפני התור</div>
+        <div class="form-grid">
+          <div>
+            <label for="fname">שם מלא</label>
+            <input id="fname" type="text" placeholder="ישראל ישראלי">
+          </div>
+          <div>
+            <label for="fphone">טלפון נייד</label>
+            <input id="fphone" type="tel" placeholder="050-1234567">
+          </div>
+          <div class="full">
+            <label for="fnote">הערות (לא חובה)</label>
+            <textarea id="fnote" rows="3" placeholder="בקשות מיוחדות..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-panel" data-step="4">
+        <div class="confirm-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ticket">
+          <h3>התור אושר!</h3>
+          <div class="sub">מספרת הרצל</div>
+          <div class="ticket-row"><span class="k">ספר</span><span class="v" id="tBarber">—</span></div>
+          <div class="ticket-row"><span class="k">תאריך</span><span class="v" id="tDate">—</span></div>
+          <div class="ticket-row"><span class="k">שעה</span><span class="v" id="tTime">—</span></div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-row"><span class="k">שם</span><span class="v" id="tName">—</span></div>
+          <div class="ticket-row"><span class="k">טלפון</span><span class="v" id="tPhone">—</span></div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-row"><span class="k">מחיר</span><span class="v" id="tPrice">₪80</span></div>
+        </div>
+        <button class="btn-primary" id="btnNewBooking" style="display:block; margin:28px auto 0;">קביעת תור נוסף</button>
+      </div>
+
+    </div>
+    <div class="wizard-nav" id="wizardNav">
+      <button class="btn-ghost" id="btnBack">חזרה</button>
+      <button class="btn-next" id="btnNext">הבא</button>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="section-head">
+    <span class="eyebrow">למה אנחנו</span>
+    <h2>מה מייחד אותנו</h2>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+      <h3>ניסיון של 20 שנה</h3>
+      <p>צוות ספרים ותיק שמכיר כל סגנון וכל סוג שיער.</p>
+    </div>
+    <div class="info-card">
+      <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+      <h3>בלי המתנה</h3>
+      <p>התור שלכם שמור בדיוק לשעה שבחרתם.</p>
+    </div>
+    <div class="info-card">
+      <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      <h3>ביטול חינם</h3>
+      <p>ניתן לבטל או לשנות תור עד 3 שעות מראש.</p>
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <div class="section-head">
+    <span class="eyebrow">לצוות המספרה</span>
+    <h2>אזור צוות</h2>
+    <p>כל תור שנקבע באתר מופיע כאן בזמן אמת, מכל מכשיר.</p>
+  </div>
+  <div class="staff-panel">
+
+    <div class="pin-gate" id="pinGate">
+      <label for="pinInput">קוד גישה לצוות</label>
+      <input id="pinInput" type="password" placeholder="הקלד קוד" autocomplete="off">
+      <button class="btn-primary" id="pinSubmit" style="width:100%;">כניסה</button>
+      <div class="pin-error" id="pinError">קוד שגוי, נסה שוב</div>
+    </div>
+
+    <div id="staffContent" style="display:none;">
+      <div class="staff-toolbar">
+        <label for="staffFilter"><span class="live-dot"></span>הצג תורים של:</label>
+        <select id="staffFilter"><option value="all">כל הספרים</option></select>
+        <button class="staff-refresh" id="staffRefresh">רענון</button>
+      </div>
+      <div class="appt-list" id="apptList">
+        <div class="appt-loading">טוען תורים…</div>
+      </div>
+    </div>
+
+    <p class="staff-note">הגישה מוגנת בקוד בסיסי בלבד — לא ברמת אבטחה מלאה.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="logo">
+    <svg viewBox="0 0 24 24"><path d="M9.64 7.64a2 2 0 1 0-1.28 1.28L10 10l-1.64 1.08a2 2 0 1 0 1.28 1.28L12 10.6l2.36 1.76a2 2 0 1 0 1.28-1.28L14 10l1.64-1.08a2 2 0 1 0-1.28-1.28L12 9.4 9.64 7.64zM6 4a2 2 0 1 1-.001 4.001A2 2 0 0 1 6 4zm0 12a2 2 0 1 1-.001 4.001A2 2 0 0 1 6 16z"/></svg>
+    מספרת הרצל
+  </div>
+  <p>רחוב הרצל 42, תל אביב · 03-1234567 · א'–ה' 9:00–20:00, ו' 9:00–15:00</p>
+  <p style="margin-top:14px;"><a href="#staff" style="color:var(--brass-light); text-decoration:underline;">כניסה לאזור הצוות</a></p>
+</footer>
+
+<!--
+  ==========================================================================
+  הגדרת Firebase — חובה למלא לפני שהאתר יעבוד!
+  1. כנסו ל-https://console.firebase.google.com וצרו פרויקט חדש (חינם).
+  2. בתוך הפרויקט: לחצו על סמל ה-</> (Web app) כדי לרשום אפליקציית ווב,
+     ותעתיקו את האובייקט firebaseConfig שיוצג לכם.
+  3. הדביקו אותו במקום firebaseConfig למטה.
+  4. בתפריט הצד: Build > Firestore Database > Create database.
+     בחרו מיקום, ואז בכללי האבטחה (Rules) הדביקו:
+       rules_version = '2';
+       service cloud.firestore {
+         match /databases/{database}/documents {
+           match /appointments/{doc} {
+             allow read, write: if true;
+           }
+         }
+       }
+     (זה פותח גישה חופשית - מתאים לאתר קטן ללא התחברות משתמשים.
+      אם תרצו הגנה אמיתית בעתיד, צריך Firebase Authentication.)
+  ==========================================================================
+-->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script>
+(function(){
+
+  // ======= 1) מלאו כאן את הפרטים מ-Firebase Console =======
+  const firebaseConfig = {
+    apiKey: "AIzaSyC1YyWUy7Rb0_Fuf8ff0l4dRe4J9vg73Ts",
+    authDomain: "barber-pro-93bb0.firebaseapp.com",
+    projectId: "barber-pro-93bb0",
+    storageBucket: "barber-pro-93bb0.firebasestorage.app",
+    messagingSenderId: "657664431296",
+    appId: "1:657664431296:web:f212f8e640e35ce9010925"
+  };
+  // ======= 2) קוד הכניסה לאזור הצוות =======
+  const STAFF_PIN = "tomer123";
+  // ==========================================================
+
+  let db = null;
+  let firebaseReady = false;
+  try{
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    firebaseReady = true;
+  }catch(err){
+    console.error('Firebase init failed — fill in firebaseConfig at the top of the script.', err);
+  }
+
+  const service = {name:'תספורת גברים', price:'₪80'};
+  const barbers = [
+    {id:'avi', name:'אבי כהן', meta:'מומחה בתספורות קלאסיות', initials:'א'},
+    {id:'roni', name:'רוני לוי', meta:'מומחה בעיצוב זקן', initials:'ר'},
+    {id:'dana', name:'דנה מזרחי', meta:'מומחית בצבע ועיצוב', initials:'ד'},
+  ];
+
+  const WORK_START = 9;   // 09:00
+  const WORK_END = 19;    // 19:00
+  const SLOT_MIN = 30;    // כל חצי שעה
+  const MIN_LEAD_MIN = 30; // צריך לפחות 30 דק' מראש כדי לקבוע תור להיום
+
+  const state = {step:1, barber:null, day:null, time:null};
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function isoDate(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+  function isSameDate(a,b){ return isoDate(a)===isoDate(b); }
+
+  const dowNames = ['א','ב','ג','ד','ה','ו','ש'];
+  const days = [];
+  const todayBase = new Date();
+  todayBase.setHours(0,0,0,0);
+  for(let i=0;i<7;i++){
+    const d = new Date(todayBase);
+    d.setDate(todayBase.getDate()+i);
+    days.push(d);
+  }
+
+  function allSlotsForDay(date){
+    const times = [];
+    const now = new Date();
+    const isToday = isSameDate(date, now);
+    for(let h=WORK_START; h<WORK_END; h++){
+      for(let m=0; m<60; m+=SLOT_MIN){
+        if(isToday){
+          const slot = new Date(date);
+          slot.setHours(h,m,0,0);
+          if(slot.getTime() <= now.getTime() + MIN_LEAD_MIN*60000) continue;
+        }
+        times.push(`${pad(h)}:${pad(m)}`);
+      }
+    }
+    return times;
+  }
+
+  // Render steps bar
+  const stepLabels = ['ספר','מועד','פרטים','אישור'];
+  const stepsBar = document.getElementById('stepsBar');
+  stepLabels.forEach((label,i)=>{
+    const el = document.createElement('div');
+    el.className = 'step-tab';
+    el.dataset.step = i+1;
+    el.innerHTML = `<span class="num">${i+1}</span><span>${label}</span>`;
+    stepsBar.appendChild(el);
+  });
+
+  // Render barbers
+  const barberGrid = document.getElementById('barberGrid');
+  barbers.forEach(b=>{
+    const el = document.createElement('div');
+    el.className = 'card-opt barber-card';
+    el.dataset.id = b.id;
+    el.innerHTML = `<div class="avatar">${b.initials}</div><div><div class="name">${b.name}</div><div class="meta">${b.meta}</div></div>`;
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('#barberGrid .card-opt').forEach(c=>c.classList.remove('selected'));
+      el.classList.add('selected');
+      state.barber = b;
+      state.day = null; state.time = null;
+      document.querySelectorAll('.day-pill').forEach(p=>p.classList.remove('selected'));
+      document.getElementById('timeGrid').innerHTML = '<div class="time-empty">בחרו קודם יום</div>';
+      updateNav();
+    });
+    barberGrid.appendChild(el);
+  });
+
+  // Render days
+  const dayRow = document.getElementById('dayRow');
+  days.forEach((d,i)=>{
+    const el = document.createElement('div');
+    el.className = 'day-pill';
+    el.dataset.idx = i;
+    el.innerHTML = `<span class="dow">${dowNames[d.getDay()]}</span><span class="dom">${d.getDate()}</span>`;
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('.day-pill').forEach(p=>p.classList.remove('selected'));
+      el.classList.add('selected');
+      state.day = d;
+      state.time = null;
+      subscribeTimesForSelection();
+      updateNav();
+    });
+    dayRow.appendChild(el);
+  });
+
+  const timeGrid = document.getElementById('timeGrid');
+  let unsubTimes = null;
+
+  function renderTimeGrid(takenTimes){
+    const allSlots = allSlotsForDay(state.day);
+    timeGrid.innerHTML = '';
+    if(allSlots.length===0){
+      timeGrid.innerHTML = '<div class="time-empty">אין שעות פנויות ליום הזה</div>';
+      return;
+    }
+    allSlots.forEach(t=>{
+      const el = document.createElement('div');
+      const isTaken = takenTimes.includes(t);
+      el.className = 'time-slot' + (isTaken ? ' taken':'');
+      el.textContent = t;
+      if(!isTaken){
+        if(state.time===t) el.classList.add('selected');
+        el.addEventListener('click', ()=>{
+          document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));
+          el.classList.add('selected');
+          state.time = t;
+          updateNav();
+        });
+      }
+      timeGrid.appendChild(el);
+    });
+  }
+
+  function subscribeTimesForSelection(){
+    if(unsubTimes){ unsubTimes(); unsubTimes = null; }
+    if(!state.barber || !state.day) return;
+    timeGrid.innerHTML = '<div class="time-loading">בודק שעות פנויות…</div>';
+    if(!firebaseReady){
+      renderTimeGrid([]);
+      return;
+    }
+    try{
+      unsubTimes = db.collection('appointments')
+        .where('barberId','==', state.barber.id)
+        .where('dateISO','==', isoDate(state.day))
+        .onSnapshot(snap=>{
+          const taken = snap.docs.map(d=>d.data().time);
+          renderTimeGrid(taken);
+        }, err=>{
+          console.error('Error listening to appointments for slot availability:', err);
+          renderTimeGrid([]);
+        });
+    }catch(err){
+      console.error('Firestore query failed:', err);
+      renderTimeGrid([]);
+    }
+  }
+
+  const btnBack = document.getElementById('btnBack');
+  const btnNext = document.getElementById('btnNext');
+  const wizardNav = document.getElementById('wizardNav');
+
+  function canProceed(){
+    if(state.step===1) return !!state.barber;
+    if(state.step===2) return !!state.day && !!state.time;
+    if(state.step===3){
+      const name = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('fphone').value.trim();
+      return name.length>1 && phone.length>=9;
+    }
+    return true;
+  }
+
+  function updateNav(){
+    btnNext.disabled = !canProceed();
+    btnBack.disabled = state.step===1;
+    btnNext.textContent = state.step===3 ? 'אישור תור' : (state.step===4 ? '' : 'הבא');
+    wizardNav.style.display = state.step===4 ? 'none' : 'flex';
+  }
+
+  function showStep(n){
+    document.querySelectorAll('.step-panel').forEach(p=>{
+      p.classList.toggle('active', +p.dataset.step===n);
+    });
+    document.querySelectorAll('.step-tab').forEach(t=>{
+      const ts = +t.dataset.step;
+      t.classList.toggle('active', ts===n);
+      t.classList.toggle('done', ts<n);
+    });
+    state.step = n;
+    updateNav();
+    document.querySelector('.wizard').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function fillTicket(){
+    document.getElementById('tBarber').textContent = state.barber.name;
+    document.getElementById('tDate').textContent = state.day.toLocaleDateString('he-IL', {weekday:'long', day:'numeric', month:'long'});
+    document.getElementById('tTime').textContent = state.time;
+    document.getElementById('tName').textContent = document.getElementById('fname').value.trim();
+    document.getElementById('tPhone').textContent = document.getElementById('fphone').value.trim();
+  }
+
+  async function saveBooking(){
+    const record = {
+      barberId: state.barber.id,
+      barberName: state.barber.name,
+      dateISO: isoDate(state.day),
+      dateLabel: state.day.toLocaleDateString('he-IL', {weekday:'long', day:'numeric', month:'long'}),
+      time: state.time,
+      name: document.getElementById('fname').value.trim(),
+      phone: document.getElementById('fphone').value.trim(),
+      note: document.getElementById('fnote').value.trim(),
+      service: service.name,
+      createdAt: new Date().toISOString()
+    };
+    if(!firebaseReady){
+      alert('שגיאה: החיבור למסד הנתונים לא הוגדר. יש למלא את firebaseConfig בקוד.');
+      return false;
+    }
+    try{
+      // double-check the slot is still free right before writing
+      const clash = await db.collection('appointments')
+        .where('barberId','==', record.barberId)
+        .where('dateISO','==', record.dateISO)
+        .where('time','==', record.time)
+        .get();
+      if(!clash.empty){
+        alert('אופס, השעה הזו נתפסה ממש עכשיו. בחרו שעה אחרת.');
+        subscribeTimesForSelection();
+        return false;
+      }
+      await db.collection('appointments').add(record);
+      return true;
+    }catch(err){
+      console.error('Error saving booking:', err);
+      alert('שמירת התור נכשלה. בדקו את חיבור האינטרנט ונסו שוב.');
+      return false;
+    }
+  }
+
+  btnNext.addEventListener('click', async ()=>{
+    if(!canProceed()) return;
+    if(state.step===3){
+      btnNext.disabled = true;
+      const ok = await saveBooking();
+      btnNext.disabled = false;
+      if(ok){
+        fillTicket();
+        showStep(4);
+      }
+    } else {
+      showStep(state.step+1);
+    }
+  });
+  btnBack.addEventListener('click', ()=>{
+    if(state.step>1) showStep(state.step-1);
+  });
+
+  ['fname','fphone'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', updateNav);
+  });
+
+  function resetWizard(){
+    state.barber = null; state.day = null; state.time = null;
+    document.querySelectorAll('#barberGrid .card-opt').forEach(c=>c.classList.remove('selected'));
+    document.querySelectorAll('.day-pill').forEach(p=>p.classList.remove('selected'));
+    document.getElementById('fname').value = '';
+    document.getElementById('fphone').value = '';
+    document.getElementById('fnote').value = '';
+    timeGrid.innerHTML = '<div class="time-empty">בחרו קודם יום</div>';
+    if(unsubTimes){ unsubTimes(); unsubTimes = null; }
+    showStep(1);
+  }
+  document.getElementById('btnNewBooking').addEventListener('click', resetWizard);
+
+  timeGrid.innerHTML = '<div class="time-empty">בחרו קודם יום</div>';
+  updateNav();
+
+  // ===== Staff area =====
+  const pinGate = document.getElementById('pinGate');
+  const pinInput = document.getElementById('pinInput');
+  const pinSubmit = document.getElementById('pinSubmit');
+  const pinError = document.getElementById('pinError');
+  const staffContent = document.getElementById('staffContent');
+  const staffFilter = document.getElementById('staffFilter');
+  const apptList = document.getElementById('apptList');
+  const staffRefresh = document.getElementById('staffRefresh');
+  let allAppts = [];
+  let unsubStaff = null;
+
+  barbers.forEach(b=>{
+    const opt = document.createElement('option');
+    opt.value = b.id;
+    opt.textContent = b.name;
+    staffFilter.appendChild(opt);
+  });
+
+  function initialsOf(name){ return name.trim().charAt(0) || '?'; }
+
+  function renderStaffList(){
+    const filterId = staffFilter.value;
+    const filtered = filterId==='all' ? allAppts : allAppts.filter(a=>a.barberId===filterId);
+    apptList.innerHTML = '';
+    if(filtered.length===0){
+      apptList.innerHTML = '<div class="appt-empty">אין תורים עדיין</div>';
+      return;
+    }
+    filtered
+      .slice()
+      .sort((a,b)=> (a.dateISO+a.time).localeCompare(b.dateISO+b.time))
+      .forEach(a=>{
+        const row = document.createElement('div');
+        row.className = 'appt-row';
+        row.innerHTML = `
+          <div class="avatar">${initialsOf(a.barberName)}</div>
+          <div class="appt-main">
+            <div class="client">${a.name} · ${a.phone}</div>
+            <div class="meta">${a.service} עם ${a.barberName}${a.note ? ' · '+a.note : ''}</div>
+          </div>
+          <div class="appt-when">${a.dateLabel}<br>${a.time}</div>
+        `;
+        apptList.appendChild(row);
+      });
+  }
+
+  function subscribeStaffList(){
+    if(unsubStaff){ unsubStaff(); unsubStaff = null; }
+    apptList.innerHTML = '<div class="appt-loading">טוען תורים…</div>';
+    if(!firebaseReady){
+      apptList.innerHTML = '<div class="appt-empty">החיבור למסד הנתונים לא הוגדר (firebaseConfig)</div>';
+      return;
+    }
+    try{
+      unsubStaff = db.collection('appointments').orderBy('dateISO','asc')
+        .onSnapshot(snap=>{
+          allAppts = snap.docs.map(d=>d.data());
+          renderStaffList();
+        }, err=>{
+          console.error('Error listening to staff appointments:', err);
+          apptList.innerHTML = '<div class="appt-empty">שגיאה בטעינת התורים</div>';
+        });
+    }catch(err){
+      console.error('Firestore staff query failed:', err);
+      apptList.innerHTML = '<div class="appt-empty">שגיאה בטעינת התורים</div>';
+    }
+  }
+
+  staffFilter.addEventListener('change', renderStaffList);
+  staffRefresh.addEventListener('click', subscribeStaffList);
+
+  function tryPin(){
+    if(pinInput.value === STAFF_PIN){
+      pinError.style.display = 'none';
+      pinGate.style.display = 'none';
+      staffContent.style.display = 'block';
+      subscribeStaffList();
+    } else {
+      pinError.style.display = 'block';
+    }
+  }
+  pinSubmit.addEventListener('click', tryPin);
+  pinInput.addEventListener('keydown', e=>{ if(e.key==='Enter') tryPin(); });
+
+})();
+</script>
+
+</body>
+</html>
